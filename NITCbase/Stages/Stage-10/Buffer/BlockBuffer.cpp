@@ -74,6 +74,8 @@ int BlockBuffer::getHeader(struct HeadInfo *head) {
   }
 
   // populate the numEntries, numAttrs and numSlots fields in *head
+  memcpy(&head->blockType, bufferPtr, 4);
+     memcpy(&head->pblock, bufferPtr + 4, 4);
   memcpy(&head->numSlots, bufferPtr + 24, 4);
   memcpy(&head->numEntries, bufferPtr+16/* fill this */, 4);
   memcpy(&head->numAttrs, bufferPtr+20/* fill this */, 4);
